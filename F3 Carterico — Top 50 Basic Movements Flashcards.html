@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F3 Carterico — Top 50 Basic Movements Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14282C;
+    --bg-deep: #0E1D20;
+    --surface: #1E3B3F;
+    --surface-alt: #183034;
+    --cream: #F2E5C6;
+    --cream-muted: rgba(242, 229, 198, 0.78);
+    --gold: #D8BC87;
+    --gold-dim: rgba(216, 188, 135, 0.28);
+    --gold-soft: rgba(216, 188, 135, 0.12);
+    --rust: #A1322A;
+    --rust-hover: #B83A31;
+    --rust-soft: rgba(161, 50, 42, 0.22);
+    --sage: #556B45;
+    --sage-hover: #647E52;
+    --sage-soft: rgba(85, 107, 69, 0.28);
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    --radius: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #1E3B3F 0%, #14282C 55%, #0F2023 100%);
+    color: var(--cream);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gold-dim);
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-kicker {
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    background: var(--bg-deep);
+    border: 1px solid var(--gold-dim);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .view-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--cream-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+    white-space: nowrap;
+  }
+
+  .view-toggle button.active {
+    background: var(--rust);
+    color: var(--cream);
+  }
+
+  .view-toggle button:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Category Filter Pills */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pill {
+    border: 1px solid var(--gold-dim);
+    background: var(--surface-alt);
+    color: var(--cream-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 160ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill:hover {
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+
+  .pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg-deep);
+    font-weight: 700;
+  }
+
+  .pill .cnt {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.82;
+    font-size: 12px;
+  }
+
+  /* Progress & Learning Mode Bar */
+  .status-bar {
+    background: var(--surface-alt);
+    border: 1px solid var(--gold-dim);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--cream-muted);
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+
+  .stat-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .dot-got { background: #7FA368; }
+  .dot-miss { background: var(--rust); }
+
+  .mode-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip-btn {
+    border: 1px solid var(--gold-dim);
+    background: transparent;
+    color: var(--cream-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 150ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+
+  .chip-btn.active {
+    background: var(--rust-soft);
+    border-color: var(--rust);
+    color: var(--cream);
+  }
+
+  .chip-btn.danger:hover {
+    border-color: var(--rust);
+    color: #F6B9B4;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--bg-deep);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .progress-got {
+    height: 100%;
+    background: #6F9159;
+    transition: width 260ms ease;
+  }
+
+  .progress-miss {
+    height: 100%;
+    background: var(--rust);
+    transition: width 260ms ease;
+  }
+
+  /* Flashcard Stage */
+  .stage {
+    perspective: 1400px;
+    width: 100%;
+  }
+
+  .card-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card-wrap.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 1.5px solid var(--gold-dim);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #1E3B3F 0%, #172F33 100%);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+  }
+
+  .badge-status {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .badge-status.got {
+    background: var(--sage-soft);
+    color: #D7E8C9;
+    border: 1px solid rgba(127, 163, 104, 0.55);
+  }
+  .badge-status.miss {
+    background: var(--rust-soft);
+    color: #F7C7C3;
+    border: 1px solid rgba(161, 50, 42, 0.7);
+  }
+
+  .card-front-body {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 8px;
+    flex: 1;
+  }
+
+  .exercise-name {
+    margin: 0;
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  .exercise-aliases {
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 500;
+    max-width: 90%;
+    line-height: 1.4;
+  }
+
+  .tap-hint {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cream-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-top: 10px;
+    border-top: 1px solid var(--gold-dim);
+  }
+
+  .kbd {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--gold-dim);
+    background: var(--bg-deep);
+    color: var(--gold);
+    margin: 0 2px;
+    vertical-align: baseline;
+  }
+
+  /* Card Back Body */
+  .card-back-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 245px;
+    padding-right: 4px;
+  }
+
+  .card-back-title {
+    margin: 0;
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+  }
+
+  .cue-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream);
+    white-space: pre-line;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .meta-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--bg-deep);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+  }
+
+  .grade-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gold-dim);
+  }
+
+  .btn-grade {
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease, background 150ms ease, border-color 150ms ease;
+    color: var(--cream);
+  }
+
+  .btn-grade:active { transform: scale(0.98); }
+
+  .btn-miss {
+    background: var(--rust);
+    border-color: rgba(242, 229, 198, 0.18);
+  }
+  .btn-miss:hover { background: var(--rust-hover); }
+
+  .btn-got {
+    background: var(--sage);
+    border-color: rgba(242, 229, 198, 0.18);
+  }
+  .btn-got:hover { background: var(--sage-hover); }
+
+  /* Navigation Controls */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-group-left { display: flex; justify-content: flex-start; gap: 8px; }
+  .nav-group-right { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .btn-nav {
+    border: 1px solid var(--gold-dim);
+    background: var(--surface);
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  .btn-nav:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #24474C;
+  }
+
+  .btn-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .counter {
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .deck-progress {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-deep);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .deck-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 220ms ease;
+  }
+
+  .shortcuts-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--cream-muted);
+    opacity: 0.85;
+  }
+
+  /* Empty State */
+  .empty-state {
+    background: var(--surface);
+    border: 1.5px dashed var(--gold-dim);
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .empty-state h2 {
+    margin: 0;
+    font-family: "Oswald", "Inter", sans-serif;
+    text-transform: uppercase;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+
+  .empty-state p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cream-muted);
+    max-width: 380px;
+  }
+
+  /* Reference List Mode */
+  .list-tools {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg-deep);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .search-box::placeholder { color: rgba(242, 229, 198, 0.5); }
+
+  .ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ref-item {
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ref-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ref-name {
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    margin: 0;
+  }
+
+  .ref-alias {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .ref-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cream-muted);
+    white-space: pre-line;
+  }
+
+  .ref-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px solid rgba(216, 188, 135, 0.16);
+  }
+
+  .ref-quick-grade {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .mini-btn {
+    border: 1px solid var(--gold-dim);
+    background: var(--bg-deep);
+    color: var(--cream-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .mini-btn.is-miss {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--cream);
+  }
+  .mini-btn.is-got {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--cream);
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 23, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal h3 {
+    margin: 0;
+    font-family: "Oswald", "Inter", sans-serif;
+    text-transform: uppercase;
+    font-size: 20px;
+    color: var(--cream);
+  }
+
+  .modal p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cream-muted);
+    line-height: 1.5;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-deep);
+    border: 1px solid var(--gold);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .toast.show { opacity: 1; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 560px) {
+    .app { padding: 14px 12px 32px; }
+    .card-wrap { min-height: 390px; }
+    .card-face { padding: 18px 16px 16px; }
+    .controls { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .counter { grid-column: 1 / -1; order: -1; }
+    .btn-nav { padding: 10px 12px; font-size: 13px; }
+    .shortcuts-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">F3 Carterico &middot; Exicon Study Deck</span>
+      <h1>Top 50 Basic Movements</h1>
+    </div>
+    <div class="view-toggle" role="tablist" aria-label="View mode">
+      <button type="button" id="btnViewCards" class="active" role="tab" aria-selected="true">Flashcards</button>
+      <button type="button" id="btnViewList" role="tab" aria-selected="false">Reference List</button>
+    </div>
+  </header>
+
+  <nav class="filters" id="categoryPills" aria-label="Category filters"></nav>
+
+  <section class="status-bar" aria-label="Mastery progress">
+    <div class="status-row">
+      <div class="stats">
+        <span><span class="stat-dot dot-got"></span>Got It: <strong id="statGot">0</strong></span>
+        <span><span class="stat-dot dot-miss"></span>Need Practice: <strong id="statMiss">0</strong></span>
+        <span>Unmarked: <strong id="statUnmarked">50</strong></span>
+      </div>
+      <div class="mode-actions">
+        <button type="button" class="chip-btn" id="btnPracticeMissed">Practice Missed Only (0)</button>
+        <button type="button" class="chip-btn danger" id="btnReset">Reset</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-got" id="barGot" style="width: 0%"></div>
+      <div class="progress-miss" id="barMiss" style="width: 0%"></div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD MODE -->
+  <main id="flashcardView">
+    <div id="stageWrap" class="stage">
+      <div class="card-wrap" id="cardWrap" tabindex="0" role="button" aria-label="Flashcard. Press Space or click to flip.">
+        <div class="card-face card-front">
+          <div class="card-top">
+            <span class="badge" id="frontCategory"></span>
+            <span class="badge-status hidden" id="frontStatus"></span>
+          </div>
+          <div class="card-front-body">
+            <h2 class="exercise-name" id="frontName"></h2>
+            <div class="exercise-aliases" id="frontAliases"></div>
+          </div>
+          <div class="tap-hint">Tap card or press <span class="kbd">Space</span> to reveal cues</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-top">
+            <span class="badge" id="backCategory"></span>
+            <span class="badge-status hidden" id="backStatus"></span>
+          </div>
+          <div class="card-back-body">
+            <h3 class="card-back-title" id="backName"></h3>
+            <p class="cue-text" id="backDescription"></p>
+            <div class="meta-strip" id="backMeta"></div>
+          </div>
+          <div class="grade-row">
+            <button type="button" class="btn-grade btn-miss" id="btnMarkMiss">Need Practice</button>
+            <button type="button" class="btn-grade btn-got" id="btnMarkGot">Got It</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <h2>No Missed Cards Yet</h2>
+      <p>You haven't flagged any movements as &ldquo;Need Practice&rdquo; in this filter. Study the full deck to mark cards for review.</p>
+      <button type="button" class="btn-nav" id="btnShowAllFromEmpty">Show All Matching Cards</button>
+    </div>
+
+    <div class="controls" id="navControls" style="margin-top: 14px;">
+      <div class="nav-group-left">
+        <button type="button" class="btn-nav" id="btnPrev">&larr; Prev</button>
+        <button type="button" class="btn-nav" id="btnShuffle" title="Shuffle current deck">Shuffle</button>
+      </div>
+      <div class="counter" id="cardCounter">1 / 50</div>
+      <div class="nav-group-right">
+        <button type="button" class="btn-nav" id="btnFlip">Flip</button>
+        <button type="button" class="btn-nav" id="btnNext">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="deck-progress" style="margin-top: 12px;" aria-label="Deck position">
+      <div class="deck-progress-fill" id="deckProgressFill" style="width: 2%"></div>
+    </div>
+
+    <div class="shortcuts-hint" style="margin-top: 10px;">
+      Shortcuts: <span class="kbd">Space</span> flip &middot; <span class="kbd">&larr;</span> / <span class="kbd">&rarr;</span> prev / next
+    </div>
+  </main>
+
+  <!-- REFERENCE LIST MODE -->
+  <section id="listView" class="hidden" aria-label="Reference List">
+    <div class="list-tools" style="margin-bottom: 12px;">
+      <input type="search" id="searchInput" class="search-box" placeholder="Search name, alias, category, or cue..." aria-label="Search exercises">
+      <span class="counter" id="listCount" style="font-size: 14px;">50 shown</span>
+    </div>
+    <div class="ref-list" id="refList"></div>
+  </section>
+</div>
+
+<!-- In-page Reset Modal -->
+<div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal">
+    <h3 id="resetTitle">Reset Progress?</h3>
+    <p>This will clear all &ldquo;Got It&rdquo; and &ldquo;Need Practice&rdquo; markers saved on this device for all 50 movements.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-nav" id="btnCancelReset">Cancel</button>
+      <button type="button" class="btn-grade btn-miss" id="btnConfirmReset" style="padding: 9px 16px;">Reset All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const EXERCISES = [{"id": "exicon-1763420393994-side-straddle-hop", "name": "Side Straddle Hop", "category": "Warm-up & Mobility", "focus": "Cardio warm-up", "cadence": "", "aliases": "Side Shuffle Hop; SSH", "description": "AKA Jumping Jack. A classic full-body cardio exercise performed by jumping your feet out to the sides while simultaneously raising your arms overhead, then jumping back to the starting position with feet together and arms at your sides. This simple but effective movement elevates heart rate, warms up the body, improves coordination, and engages the shoulders, legs, and core. Jumping jacks are a staple warm-up exercise and can also be used for cardio intervals or active recovery between strength movements"}, {"id": "exicon-1753308800877-imperial-walker", "name": "Imperial Walker", "category": "Warm-up & Mobility", "focus": "Core & hip mobility", "cadence": "", "aliases": "", "description": "Imperial Walker Standing, hands on head as if you're doing a sit-up. Lift your knee to the opposite arm's elbow. Flapjack."}, {"id": "exicon-1768454154800-windmill", "name": "Windmill", "category": "Warm-up & Mobility", "focus": "Mobility", "cadence": "Abe Vigoda = slow 4-count", "aliases": "Abe Vigoda; Don Quixote", "description": "Standing windmill exercise: Stand with feet shoulder-width apart, one arm straight up, and the other hand inside the opposite leg. Rotate torso and push hips back. Eyes should follow the back hand.\n\nVariations:\n\nAbe Vigoda = Slow 4-count"}, {"id": "exicon-1753308824640-moroccan-nightclub", "name": "Moroccan Night Club", "category": "Warm-up & Mobility", "focus": "Shoulders & forearms", "cadence": "IC · 1-2-3 + slight pause", "aliases": "Moroccan Nightclub", "description": "The Moroccan Night Club is a classic F3 upper-body conditioning and warm-up exercise. To do it, stand with your feet shoulder-width apart and extend your arms straight out to the sides at shoulder height. Make fists with your hands and rapidly rotate your wrists in small, backward circles.\n\nThis movement is typically performed In Cadence (IC). When the workout leader counts \"one, two, three,\" you perform three backward rotations, followed by a slight pause. The goal is to keep your arms entirely stationary—allowing only the wrists and forearms to do the rotating—which isolates and burns out your shoulders, triceps, and forearms."}, {"id": "exicon-1753308797595-hillbilly-squats", "name": "Hillbilly Squats", "category": "Warm-up & Mobility", "focus": "Hips & obliques", "cadence": "", "aliases": "", "description": "Hillbilly Squats Both hands behind your head, elbows out. Legs/feet set as in a sumo-squat ready position (feet slightly wider apart and pointed more outward than a normal LSS ready position). Initiate movement with a deep sumo squat, then transition to a hillbilly walker - after you thrust up you lift one knee up and side crunch the same side elbow down to where they both almost or lightly touch. Then place foot back down and straighten up from the side crunch. That''s one rep. Repeat, alternating L-R sides as you go. Could be called Sumo Hillbilly as well."}, {"id": "exicon-1777908600251-tie-fighters", "name": "Tie Fighters", "category": "Warm-up & Mobility", "focus": "Shoulders & balance", "cadence": "Optional 4-count (lower 1–3, pop up 4)", "aliases": "lunge arm circles; lunge hold with arm circles", "description": "In lunge position, perform Baby Arm Circles. Forward BACs with right leg forward. Backward BACs with left leg forward. Switch legs as needed to balance the Force. Repeat for reps.\n\nAlternate:\n\nWith a standard four-count, count 1-3, lower the rear knee to the ground. On 4, pop back up."}, {"id": "exicon-1765591924204-heel-toe-rocks-", "name": "Heel Toe Rocks", "category": "Warm-up & Mobility", "focus": "Calves & ankles", "cadence": "IC · 4-count", "aliases": "", "description": "In the standing position, perform a calf raise followed by a toe raise, IC: 1-calf raise up 2-calf raise down 3-toe raise up 4-toe raise down. Great for a warm-up."}, {"id": "exicon-1786259230929-richard-simmons", "name": "Imperial WalkerJack", "category": "Warm-up & Mobility", "focus": "Cardio & agility", "cadence": "IC", "aliases": "Knee to Elbow Jack; Imperial Walker Jax", "description": "A cross between an Imperial Walker with a Jack and something you'd see in a Richard Simmons workout video... In a nutshell, it is an Imperial Walker, but when your knee is at the top of the drive toward the opposite elbow, you hop. Then, when both feet touch the ground at the bottom, you hop again. Rinse and repeat with the opposite arm and leg.\n\nIn cadence, ONE would be the hop at the top of the left-knee drive to the right elbow, TWO would be the hop at the bottom of the left-knee drive, THREE would be the hop at the top of the right-knee drive to the left elbow, and FOUR would be the hop at the bottom of the right-knee drive. Rinse and repeat."}, {"id": "exicon-1754529609144-merkin", "name": "Merkin", "category": "Upper Body", "focus": "Chest, shoulders & triceps", "cadence": "", "aliases": "Push up; push-up; press up", "description": "a pushup"}, {"id": "exicon-1763423901404-werkin", "name": "Werkin", "category": "Upper Body", "focus": "Outer chest", "cadence": "“Down one” or 1-2-3; modify on knees", "aliases": "Wide Merkin", "description": "A push-up variation with hands positioned wider than shoulder-width apart, emphasizing the chest and outer pectorals. Start in a plank position with your body straight and arms extended wider than your shoulders. Lower your body down by bending your elbows, keeping your core tight and back flat, then press back up to the starting position. The wider hand placement shifts more emphasis to the chest muscles compared to a standard merkin. Can be counted as 'down one' or '1, 2, 3' and can be modified by dropping to your knees if needed. This variation builds upper body strength with a focus on chest development and shoulder stability"}, {"id": "exicon-1763417788156-diamond-merkin", "name": "Diamond Merkin", "category": "Upper Body", "focus": "Triceps & inner chest", "cadence": "", "aliases": "", "description": "A challenging push-up variation where you form a diamond shape with your hands by touching your thumbs and index fingers together directly under your chest. Lower your body until your chest nearly touches your hands, keeping your elbows close to your sides, then press back up to the starting position. This hand placement shifts emphasis to the triceps and inner chest while still engaging the core and shoulders. The narrow hand position makes this significantly more difficult than a standard merkin."}, {"id": "exicon-1753308750448-carolina-dry-docks", "name": "Carolina Dry Docks", "category": "Upper Body", "focus": "Shoulders & upper push", "cadence": "", "aliases": "", "description": "Modified push-up. Bend only your elbows, allowing body to drop head toward hands without lowering your six."}, {"id": "exicon-1753308770253-dips", "name": "Dips", "category": "Upper Body", "focus": "Triceps & shoulders", "cadence": "", "aliases": "", "description": "Done on elevated surface such as benches, low walls, or even curbs. While in facing upward with hands on surface and legs laying on heels, lower body to work back of arms, shoulders and core."}, {"id": "exicon-1753308768907-derkin", "name": "Derkin", "category": "Upper Body", "focus": "Decline push", "cadence": "", "aliases": "", "description": "Decline merkin. Legs raised or elevated so that the push-up accents the arms."}, {"id": "exicon-1753308847826-ranger-merkins", "name": "Ranger Merkins", "category": "Upper Body", "focus": "Triceps & lower chest", "cadence": "", "aliases": "", "description": "Merkin position - however, your hands should be placed back more in line with your rib cage instead of your shoulders."}, {"id": "exicon-1753308722224-alternating-shoulder-taps", "name": "Alternating Shoulder Taps", "category": "Upper Body", "focus": "Shoulders & anti-rotation", "cadence": "IC or OYO", "aliases": "", "description": "From the Merkin position, alternate touching your left hand to right shoulder and right hand to left shoulder. IC or OYO."}, {"id": "exicon-1753308837185-peter-parker-(and-parker-peter)", "name": "Peter Parker", "category": "Upper Body", "focus": "Plank & hip flexors", "cadence": "", "aliases": "", "description": "In plank position move left knee toward left elbow with foot flared out.. then flapjack. You should look like Spider-Man climbing a wall.\n\nTo modify up, combine with @Merkin, so that when you go down you bring your leg in, and then straighten the leg as you return to plank."}, {"id": "exicon-1753308760793-copperhead-squat", "name": "Copperhead Squat", "category": "Lower Body", "focus": "Quads & glutes", "cadence": "IC · 4-count (down 1–3, up 4)", "aliases": "", "description": "Regular squat but lowering body slowly on first 3 counts, then lifting up on 4 count. Good form is keeping hands on back of heads with elbows held back, weight on heels, and back kept straight."}, {"id": "exicon-1753308760373-copperhead-lunge", "name": "Copperhead Lunge", "category": "Lower Body", "focus": "Unilateral legs", "cadence": "IC · 4-count", "aliases": "", "description": "In the same family as the Copperhead Squat, it is a stepped lunge with one leg at a time, go down further each count in a 4 count cadence."}, {"id": "exicon-1753308740025-bonnie-blairs", "name": "Bonnie Blairs", "category": "Lower Body", "focus": "Plyometric legs", "cadence": "IC · 4-count", "aliases": "Jumping Lunges; Iron Mike; Scissors Jumps", "description": "Bonnie Blairs, Jumping Lunges. Yes, it's really that simple.\n\nA 4-count exercise: ONE- left leg lunge, TWO- jump up from lunge position, reversing legs in the air, THREE- right leg lunge, FOUR- jump up from lunge position, reversing legs in the air... repeat as necessary to end Mumble Chatter."}, {"id": "exicon-1753308836551-people's-chair", "name": "People's Chair", "category": "Lower Body", "focus": "Isometric quads", "cadence": "Hold · time TBD by Q", "aliases": "", "description": "Sitting against a wall with knees bent at a 90-degree angle for a period of time TBD by the workout leader."}, {"id": "exicon-1753308822945-monkey-humpers", "name": "Monkey Humpers", "category": "Lower Body", "focus": "Quads & glutes", "cadence": "", "aliases": "", "description": "A half-squat performed while grabbing the inside of one's ankles. This restricts movement to a half-squat type exercise but increasing the burn."}, {"id": "exicon-1763418979176-jump-squat", "name": "Jump Squat", "category": "Lower Body", "focus": "Explosive power", "cadence": "", "aliases": "Pop Squats", "description": "An explosive plyometric exercise that combines a squat with a vertical jump. Start in a standing position, lower into a squat with your thighs parallel to the ground or slightly below, then explosively drive through your heels and jump as high as possible. Land softly with bent knees, absorbing the impact, and immediately descend into the next squat. This high-intensity movement builds explosive leg power, cardiovascular endurance, and overall athleticism while working the quads, glutes, hamstrings, and calves."}, {"id": "exicon-1753308868314-sumo-squat", "name": "Sumo Squat", "category": "Lower Body", "focus": "Inner thighs & glutes", "cadence": "", "aliases": "", "description": "Feet in wide stance (like a sumo wrestler), squat down and touch ground with both hands. For added fun can add sumo sounds and sumo leg lift between each rep. Also done by some groups as a jump squat with the same touch of the ground."}, {"id": "exicon-1753308720423-al-gore", "name": "Al Gore", "category": "Lower Body", "focus": "Isometric squat hold", "cadence": "Hold until Q says stop", "aliases": "", "description": "Al Gore Pretend to hug a tree from the squat position. Hold until the Q says to stop. Sometimes used to wait for all PAX to complete another exercise instead of planking."}, {"id": "exicon-1753308866135-step-ups", "name": "Step Ups", "category": "Lower Body", "focus": "Single-leg strength", "cadence": "", "aliases": "", "description": "On a low wall, raise each leg one at a time up on the wall. Sometimes the second leg can be brought up to the chest before placing on wall. Often times done in a ladder along with another exercise."}, {"id": "exicon-1753308812053-lbcs", "name": "LBCs", "category": "Core & Mary", "focus": "Upper abs", "cadence": "", "aliases": "", "description": "The \"Lil Baby Crunch.\" Aka a crunch/sit-up."}, {"id": "exicon-1753308784354-flutter-kicks", "name": "Flutter kicks", "category": "Core & Mary", "focus": "Lower abs", "cadence": "Usually IC", "aliases": "", "description": "Ab exercise done laying on your back. Legs off the ground, alternate kicking legs as if you're swimming. Usually done in cadence."}, {"id": "exicon-1753308722724-american-hammer", "name": "American Hammer", "category": "Core & Mary", "focus": "Obliques", "cadence": "IC · side to side", "aliases": "Russian Twist; Zelensky Twist", "description": "A more appropriate name for the former Russian Twist. Rocky did beat the Russian in the movie. Sounds tougher too... While on six in partial sit up position with heals just off the ground, twist at the waist so that both hands held together almost touch the ground beside your waist, alternating in cadence from side to side. Often done with a coupon in hand. AKA Zelensky Twist or Russian Twist."}, {"id": "exicon-1753308899903-world-war-ii-sit-up", "name": "World War II Sit-up", "category": "Core & Mary", "focus": "Full abs", "cadence": "IC · 4-count", "aliases": "WWII; Sit Up; BBSU; Big Boy Sit Up; WW2", "description": "Done in cadence. Start on your back with knees bent, both arms extended above your head on the ground. On count one, Pax will move arms to bent knees while sitting up. On count two, PAX will return to the starting position with arms extended over the head on the ground. Counts 3 and 4 will repeat Counts 1 and 2. That is one rep."}, {"id": "exicon-1753308786332-freddie-mercury", "name": "Freddie Mercury", "category": "Core & Mary", "focus": "Abs & obliques", "cadence": "", "aliases": "Bicycle", "description": "Aka the bicycle sit-up. Alternate extending legs and arms in a bicycling motion during the sit-up."}, {"id": "exicon-1753308764440-crunchy-frog", "name": "Crunchy Frog", "category": "Core & Mary", "focus": "Full core", "cadence": "IC", "aliases": "", "description": "Done in cadence, in a V-like sitting position, first wrap your legs with your arms. Quickly open yourself up by moving your arms out to your sides and extending your legs out in front of you. Bring them back in. Repeato. Video here."}, {"id": "exicon-1753308772790-dolly", "name": "Dolly", "category": "Core & Mary", "focus": "Lower abs & adductors", "cadence": "", "aliases": "", "description": "Dolly Ab exercise done laying on back, legs raised about six inches from ground. Keeping legs parallel to ground, separate legs outward then return to start."}, {"id": "exicon-1753308777579-dying-cockroach", "name": "Dying Cockroach", "category": "Core & Mary", "focus": "Abs & coordination", "cadence": "IC · 4-count", "aliases": "", "description": "Dying Cockroach 4-count ab exercise done lying down that involves touching hand to opposite leg, back down, then other hand to opposite leg. Form can vary wildly."}, {"id": "exicon-1753308868744-superman", "name": "Superman", "category": "Core & Mary", "focus": "Lower back & posterior", "cadence": "Hold to tolerance", "aliases": "", "description": "Lie prone on the ground with arms, legs, and head held up as high as possible. Hold position to tolerance."}, {"id": "exicon-1753308746961-burpee", "name": "Burpee", "category": "Full Body & Cardio", "focus": "Full-body conditioning", "cadence": "", "aliases": "", "description": "A multi-step, full-body exercise in which you move from standing to push-up to squat to jump. Best seen in F3 TV example."}, {"id": "exicon-1753308825481-mountain-climbers", "name": "Mountain Climbers", "category": "Full Body & Cardio", "focus": "Core & cardio", "cadence": "", "aliases": "", "description": "Done from high plank position, run in place."}, {"id": "exicon-1763413467600-bear-crawl", "name": "Bear Crawl", "category": "Full Body & Cardio", "focus": "Locomotion & core", "cadence": "", "aliases": "", "description": "A bear crawl is a full-body exercise where you move on all fours with your hands and feet on the ground, keeping your knees slightly off the floor and your back relatively flat. You crawl forward by moving opposite hand and foot together, maintaining a stable core throughout the movement. It's commonly used in fitness training to build strength, coordination, and endurance."}, {"id": "exicon-1753308839947-plank-jacks", "name": "Plank Jacks", "category": "Full Body & Cardio", "focus": "Core & cardio", "cadence": "", "aliases": "", "description": "Jumping Jacks while in the plank position."}, {"id": "exicon-1753308762570-crab-walk", "name": "Crab Walk", "category": "Full Body & Cardio", "focus": "Posterior chain & shoulders", "cadence": "", "aliases": "", "description": "Crab Walk (Aka Jameis Winston in some parts.) Balancing on your hands and feet with your front facing the ceiling and your hips thrust upwards. Walk like a crab."}, {"id": "exicon-1753308791782-groiners", "name": "Groiners", "category": "Full Body & Cardio", "focus": "Hips & cardio", "cadence": "", "aliases": "", "description": "Starting from a pushup/merkin position, thrust your feet forward, landing outside of each hand. Thrust backwards to original position. Repeato."}, {"id": "exicon-1753308868101-suicides", "name": "Suicides", "category": "Full Body & Cardio", "focus": "Sprint intervals", "cadence": "", "aliases": "Shuttle run", "description": "Done on basketball court or football field. On basketball court, start at end line, sprint to foul line, touch the ground, sprint back to end line touch the ground, sprint to mid court and touch line, sprint back to end line and touch line, sprint to far foul line and touch ground, sprint back to end line and touch the ground, sprint to far end line and touch the ground, sprint back to original end line. Rinse and repeat."}, {"id": "exicon-1753308763078-crawl-bear", "name": "Crawl Bear", "category": "Full Body & Cardio", "focus": "Reverse locomotion", "cadence": "", "aliases": "", "description": "Crawl Bear Same as Bear Crawl, except backwards. Totally different exercise. Often combined with Bear Crawl, as in, \"Bear Crawl up and Crawl Bear back.\""}, {"id": "exicon-1763415357030-coupon-military-press", "name": "Coupon Military Press", "category": "Ruck/Coupon/Partner", "focus": "Shoulders & grip", "cadence": "", "aliases": "Overhead press; Cindy Press", "description": "A shoulder-focused strength exercise where you press a cinderblock (cindy) from shoulder height straight overhead to full arm extension. Start with the cindy held at shoulder level, core engaged and feet shoulder-width apart. Press the block straight up until your arms are fully extended overhead, then lower it back to the starting position with control. The awkward shape and weight distribution of the cinderblock challenges grip strength, shoulder stability, and core engagement more than traditional weights."}, {"id": "exicon-1763414796534-coupon", "name": "Coupon Curl", "category": "Ruck/Coupon/Partner", "focus": "Biceps & grip", "cadence": "", "aliases": "Curls for the Girls", "description": "A curl with cinderblock"}, {"id": "exicon-1753308736904-blockee", "name": "Blockee", "category": "Ruck/Coupon/Partner", "focus": "Full-body coupon", "cadence": "", "aliases": "", "description": "Burpees with cinder blocks (or sandbags). With your cinder block drop down and do a Merkin on the cinder block. Return to the standing position and press the cinder block above your head to complete one rep."}, {"id": "exicon-1753308827104-murder-bunny", "name": "Murder Bunny", "category": "Ruck/Coupon/Partner", "focus": "Coupon locomotion", "cadence": "", "aliases": "", "description": "Stand with feet slightly more than shoulder width apart with coupon longways between them. Bend over and grab the coupon, lift it a few inches off the ground and move it forward until you can't reach. Then, put the coupon down, transition your weight to the coupon (through your hands) and hop (think burpee) your feet back to where they are on either side of the coupon."}, {"id": "exicon-1753308888266-upright-row", "name": "Upright Row", "category": "Ruck/Coupon/Partner", "focus": "Traps & shoulders", "cadence": "", "aliases": "", "description": "Upright Row Grab a rock, concrete block (coupon), log, kettle bell, or a small 2.0. Use a close overhand grip at waist level and lift the object up to your chin. (Thanks to Clark in NoCo.)"}, {"id": "exicon-1761331643986-thrusters", "name": "Thrusters", "category": "Ruck/Coupon/Partner", "focus": "Legs & overhead press", "cadence": "", "aliases": "", "description": "Begin from a standing position with block. Move hips back and lower the torso to \"sit\" as deeply as possible while maintaining an upright position. Return to a full standing position while also pressing arms upward to thrust block over your head."}, {"id": "exicon-1763420122221-ruck-hammer", "name": "Ruck Hammer", "category": "Ruck/Coupon/Partner", "focus": "Ruck core", "cadence": "", "aliases": "", "description": "A rotational core exercise performed with a weighted rucksack instead of a traditional weight plate or coupon. Sit on your six with legs extended in front of you (or feet raised for added difficulty), hold the rucksack with both hands, and rotate your torso from side to side, tapping the ruck on the ground beside your hips in a sweeping motion. The movement resembles swinging a sledgehammer, hence the name. This exercise builds rotational core strength, oblique endurance, and grip strength. Modify the ruck weight as needed to maintain proper form throughout the set."}];
+
+  const CATEGORIES = [
+    "All",
+    "Warm-up & Mobility",
+    "Upper Body",
+    "Lower Body",
+    "Core & Mary",
+    "Full Body & Cardio",
+    "Ruck/Coupon/Partner"
+  ];
+
+  const STORAGE_KEY = "f3_carterico_exicon_progress_v1";
+
+  let progress = loadProgress();
+  let activeCategory = "All";
+  let missedOnly = false;
+  let viewMode = "cards"; // "cards" | "list"
+  let searchQuery = "";
+  let deck = [];
+  let currentIndex = 0;
+  let isFlipped = false;
+  let toastTimer = null;
+
+  const el = {
+    pills: document.getElementById("categoryPills"),
+    btnViewCards: document.getElementById("btnViewCards"),
+    btnViewList: document.getElementById("btnViewList"),
+    flashcardView: document.getElementById("flashcardView"),
+    listView: document.getElementById("listView"),
+    statGot: document.getElementById("statGot"),
+    statMiss: document.getElementById("statMiss"),
+    statUnmarked: document.getElementById("statUnmarked"),
+    barGot: document.getElementById("barGot"),
+    barMiss: document.getElementById("barMiss"),
+    btnPracticeMissed: document.getElementById("btnPracticeMissed"),
+    btnReset: document.getElementById("btnReset"),
+    stageWrap: document.getElementById("stageWrap"),
+    emptyState: document.getElementById("emptyState"),
+    btnShowAllFromEmpty: document.getElementById("btnShowAllFromEmpty"),
+    navControls: document.getElementById("navControls"),
+    cardWrap: document.getElementById("cardWrap"),
+    frontCategory: document.getElementById("frontCategory"),
+    frontStatus: document.getElementById("frontStatus"),
+    frontName: document.getElementById("frontName"),
+    frontAliases: document.getElementById("frontAliases"),
+    backCategory: document.getElementById("backCategory"),
+    backStatus: document.getElementById("backStatus"),
+    backName: document.getElementById("backName"),
+    backDescription: document.getElementById("backDescription"),
+    backMeta: document.getElementById("backMeta"),
+    btnMarkMiss: document.getElementById("btnMarkMiss"),
+    btnMarkGot: document.getElementById("btnMarkGot"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnShuffle: document.getElementById("btnShuffle"),
+    btnFlip: document.getElementById("btnFlip"),
+    cardCounter: document.getElementById("cardCounter"),
+    deckProgressFill: document.getElementById("deckProgressFill"),
+    searchInput: document.getElementById("searchInput"),
+    listCount: document.getElementById("listCount"),
+    refList: document.getElementById("refList"),
+    resetModal: document.getElementById("resetModal"),
+    btnCancelReset: document.getElementById("btnCancelReset"),
+    btnConfirmReset: document.getElementById("btnConfirmReset"),
+    toast: document.getElementById("toast")
+  };
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (_) {
+      // Ignore storage quota/sandbox issues gracefully
+    }
+  }
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1800);
+  }
+
+  function getFilteredList(includeSearch) {
+    const q = includeSearch ? searchQuery.trim().toLowerCase() : "";
+    return EXERCISES.filter((item) => {
+      if (activeCategory !== "All" && item.category !== activeCategory) return false;
+      if (missedOnly && progress[item.id] !== "miss") return false;
+      if (q) {
+        const hay = [item.name, item.aliases, item.category, item.focus, item.cadence, item.description]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function rebuildDeck(resetIndex) {
+    deck = getFilteredList(false);
+    if (resetIndex || currentIndex >= deck.length) {
+      currentIndex = 0;
+    }
+    isFlipped = false;
+    render();
+  }
+
+  function shuffleDeck() {
+    if (deck.length <= 1) return;
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = deck[i];
+      deck[i] = deck[j];
+      deck[j] = tmp;
+    }
+    currentIndex = 0;
+    isFlipped = false;
+    render();
+    showToast("Deck shuffled");
+  }
+
+  function renderPills() {
+    el.pills.innerHTML = "";
+    CATEGORIES.forEach((cat) => {
+      const count = cat === "All"
+        ? EXERCISES.length
+        : EXERCISES.filter((e) => e.category === cat).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill" + (activeCategory === cat ? " active" : "");
+      btn.innerHTML = `${escapeHtml(cat)} <span class="cnt">(${count})</span>`;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        rebuildDeck(true);
+      });
+      el.pills.appendChild(btn);
+    });
+  }
+
+  function renderStats() {
+    let got = 0;
+    let miss = 0;
+    EXERCISES.forEach((item) => {
+      if (progress[item.id] === "got") got++;
+      else if (progress[item.id] === "miss") miss++;
+    });
+    const total = EXERCISES.length;
+    el.statGot.textContent = String(got);
+    el.statMiss.textContent = String(miss);
+    el.statUnmarked.textContent = String(Math.max(0, total - got - miss));
+    el.barGot.style.width = `${(got / total) * 100}%`;
+    el.barMiss.style.width = `${(miss / total) * 100}%`;
+    el.btnPracticeMissed.textContent = `Practice Missed Only (${miss})`;
+    el.btnPracticeMissed.classList.toggle("active", missedOnly);
+  }
+
+  function applyStatusBadge(node, status) {
+    node.classList.remove("hidden", "got", "miss");
+    if (status === "got") {
+      node.textContent = "Got It";
+      node.classList.add("got");
+    } else if (status === "miss") {
+      node.textContent = "Need Practice";
+      node.classList.add("miss");
+    } else {
+      node.classList.add("hidden");
+    }
+  }
+
+  function renderFlashcard() {
+    el.cardWrap.classList.toggle("flipped", isFlipped);
+
+    if (deck.length === 0) {
+      el.stageWrap.classList.add("hidden");
+      el.navControls.classList.add("hidden");
+      el.deckProgressFill.style.width = "0%";
+      el.emptyState.classList.remove("hidden");
+      return;
+    }
+
+    el.stageWrap.classList.remove("hidden");
+    el.navControls.classList.remove("hidden");
+    el.emptyState.classList.add("hidden");
+
+    const item = deck[currentIndex];
+    const status = progress[item.id] || "";
+
+    el.frontCategory.textContent = item.category;
+    el.backCategory.textContent = item.category;
+    applyStatusBadge(el.frontStatus, status);
+    applyStatusBadge(el.backStatus, status);
+
+    el.frontName.textContent = item.name;
+    if (item.aliases) {
+      el.frontAliases.textContent = `AKA: ${item.aliases}`;
+      el.frontAliases.classList.remove("hidden");
+    } else {
+      el.frontAliases.textContent = "";
+      el.frontAliases.classList.add("hidden");
+    }
+
+    el.backName.textContent = item.name;
+    el.backDescription.textContent = item.description;
+
+    el.backMeta.innerHTML = "";
+    if (item.focus) {
+      const focusTag = document.createElement("span");
+      focusTag.className = "meta-tag";
+      focusTag.textContent = `Focus: ${item.focus}`;
+      el.backMeta.appendChild(focusTag);
+    }
+    if (item.cadence) {
+      const cadTag = document.createElement("span");
+      cadTag.className = "meta-tag";
+      cadTag.textContent = `Cadence: ${item.cadence}`;
+      el.backMeta.appendChild(cadTag);
+    }
+
+    el.cardCounter.textContent = `${currentIndex + 1} / ${deck.length}`;
+    el.deckProgressFill.style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+    el.btnPrev.disabled = deck.length <= 1;
+    el.btnNext.disabled = deck.length <= 1;
+    el.btnShuffle.disabled = deck.length <= 1;
+  }
+
+  function renderList() {
+    const items = getFilteredList(true);
+    el.listCount.textContent = `${items.length} shown`;
+    el.refList.innerHTML = "";
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = `<h2>No Matching Movements</h2><p>Try clearing your search or switching category filters.</p>`;
+      el.refList.appendChild(empty);
+      return;
+    }
+
+    items.forEach((item) => {
+      const status = progress[item.id] || "";
+      const row = document.createElement("article");
+      row.className = "ref-item";
+
+      const metaParts = [];
+      if (item.focus) metaParts.push(`<span class="meta-tag">${escapeHtml(item.focus)}</span>`);
+      if (item.cadence) metaParts.push(`<span class="meta-tag">${escapeHtml(item.cadence)}</span>`);
+
+      row.innerHTML = `
+        <div class="ref-head">
+          <div>
+            <h3 class="ref-name">${escapeHtml(item.name)}</h3>
+            ${item.aliases ? `<div class="ref-alias">AKA: ${escapeHtml(item.aliases)}</div>` : ""}
+          </div>
+          <span class="badge">${escapeHtml(item.category)}</span>
+        </div>
+        <p class="ref-desc">${escapeHtml(item.description)}</p>
+        <div class="ref-foot">
+          <div class="meta-strip" style="margin-top:0;">${metaParts.join("")}</div>
+          <div class="ref-quick-grade">
+            <button type="button" class="mini-btn ${status === "miss" ? "is-miss" : ""}" data-id="${escapeHtml(item.id)}" data-grade="miss">Need Practice</button>
+            <button type="button" class="mini-btn ${status === "got" ? "is-got" : ""}" data-id="${escapeHtml(item.id)}" data-grade="got">Got It</button>
+          </div>
+        </div>
+      `;
+      el.refList.appendChild(row);
+    });
+  }
+
+  function render() {
+    renderPills();
+    renderStats();
+    const isCards = viewMode === "cards";
+    el.btnViewCards.classList.toggle("active", isCards);
+    el.btnViewCards.setAttribute("aria-selected", String(isCards));
+    el.btnViewList.classList.toggle("active", !isCards);
+    el.btnViewList.setAttribute("aria-selected", String(!isCards));
+    el.flashcardView.classList.toggle("hidden", !isCards);
+    el.listView.classList.toggle("hidden", isCards);
+
+    if (isCards) renderFlashcard();
+    else renderList();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function toggleFlip() {
+    if (deck.length === 0) return;
+    isFlipped = !isFlipped;
+    el.cardWrap.classList.toggle("flipped", isFlipped);
+  }
+
+  function stepCard(delta) {
+    if (deck.length <= 1) return;
+    currentIndex = (currentIndex + delta + deck.length) % deck.length;
+    isFlipped = false;
+    renderFlashcard();
+  }
+
+  function gradeCurrent(grade) {
+    if (deck.length === 0) return;
+    const item = deck[currentIndex];
+    progress[item.id] = grade;
+    saveProgress();
+    showToast(grade === "got" ? "Marked: Got It" : "Marked: Need Practice");
+
+    if (missedOnly && grade === "got") {
+      deck = getFilteredList(false);
+      if (currentIndex >= deck.length) currentIndex = 0;
+      isFlipped = false;
+      render();
+      return;
+    }
+
+    renderStats();
+    if (deck.length > 1) {
+      stepCard(1);
+    } else {
+      isFlipped = false;
+      renderFlashcard();
+    }
+  }
+
+  // Event listeners
+  el.btnViewCards.addEventListener("click", () => {
+    viewMode = "cards";
+    render();
+  });
+
+  el.btnViewList.addEventListener("click", () => {
+    viewMode = "list";
+    render();
+  });
+
+  el.cardWrap.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+    toggleFlip();
+  });
+
+  el.btnFlip.addEventListener("click", toggleFlip);
+  el.btnPrev.addEventListener("click", () => stepCard(-1));
+  el.btnNext.addEventListener("click", () => stepCard(1));
+  el.btnShuffle.addEventListener("click", shuffleDeck);
+
+  el.btnMarkMiss.addEventListener("click", (e) => {
+    e.stopPropagation();
+    gradeCurrent("miss");
+  });
+
+  el.btnMarkGot.addEventListener("click", (e) => {
+    e.stopPropagation();
+    gradeCurrent("got");
+  });
+
+  el.btnPracticeMissed.addEventListener("click", () => {
+    missedOnly = !missedOnly;
+    rebuildDeck(true);
+  });
+
+  el.btnShowAllFromEmpty.addEventListener("click", () => {
+    missedOnly = false;
+    rebuildDeck(true);
+  });
+
+  el.searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderList();
+  });
+
+  el.refList.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-id][data-grade]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-id");
+    const grade = btn.getAttribute("data-grade");
+    if (progress[id] === grade) delete progress[id];
+    else progress[id] = grade;
+    saveProgress();
+    renderStats();
+    renderList();
+  });
+
+  // Reset modal
+  el.btnReset.addEventListener("click", () => {
+    el.resetModal.classList.remove("hidden");
+  });
+  el.btnCancelReset.addEventListener("click", () => {
+    el.resetModal.classList.add("hidden");
+  });
+  el.resetModal.addEventListener("click", (e) => {
+    if (e.target === el.resetModal) el.resetModal.classList.add("hidden");
+  });
+  el.btnConfirmReset.addEventListener("click", () => {
+    progress = {};
+    missedOnly = false;
+    saveProgress();
+    el.resetModal.classList.add("hidden");
+    rebuildDeck(true);
+    showToast("Progress reset");
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (!el.resetModal.classList.contains("hidden")) {
+      if (e.key === "Escape") el.resetModal.classList.add("hidden");
+      return;
+    }
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") return;
+    if (viewMode !== "cards") return;
+
+    if (e.code === "Space") {
+      e.preventDefault();
+      toggleFlip();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepCard(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepCard(-1);
+    }
+  });
+
+  // Initialize
+  rebuildDeck(true);
+})();
+</script>
+</body>
+</html>
