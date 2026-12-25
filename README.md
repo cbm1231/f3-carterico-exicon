@@ -8,3 +8,6 @@ Interactive, mobile-friendly flashcard deck and quick-reference list covering th
 - **Navigation & shuffle:** Previous / Next (`←` / `→`), Shuffle, card counter, and progress bar
 - **Mastery tracking:** Mark cards as **Got It** or **Need Practice** (saved in `localStorage`) with a **Practice Missed Only** filter and **Reset** modal
 - **Reference List mode:** Instant search across names, aliases, categories, and cues
+
+## At-a-Glance Guide
+- [At-a-Glance Guide](https://cbm1231.github.io/f3-carterico-exicon/guide.html)
